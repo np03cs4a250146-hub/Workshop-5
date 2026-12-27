@@ -1,0 +1,460 @@
+/* ---------- Colours used across the site ---------- */
+:root {
+	--navy: #14213d;
+	--blue: #1d4ed8;
+	--blue-dark: #1e40af;
+	--blue-light: #e8eefc;
+	--red: #b91c1c;
+	--red-light: #fdecec;
+	--text: #1f2937;
+	--muted: #566072;
+	--line: #d9dfe8;
+	--page: #f3f5f9;
+	--white: #ffffff;
+	--radius: 10px;
+}
+
+/* ---------- Base ---------- */
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: "Segoe UI", Arial, sans-serif;
+	line-height: 1.6;
+	color: var(--text);
+	background-color: var(--page);
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 20px;
+}
+
+h1, h2, h3 {
+	color: var(--navy);
+	line-height: 1.25;
+}
+
+h2 {
+	font-size: 24px;
+	margin: 0 0 14px;
+}
+
+h3 {
+	font-size: 18px;
+	margin: 0 0 6px;
+}
+
+p {
+	margin: 0 0 12px;
+}
+
+a {
+	color: var(--blue);
+}
+
+a:hover {
+	color: var(--blue-dark);
+}
+
+/* Clear outline for keyboard users */
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+	outline: 3px solid #93b4fb;
+	outline-offset: 2px;
+}
+
+img, video, audio {
+	max-width: 100%;
+}
+
+img, video {
+	height: auto;
+	border-radius: 8px;
+}
+
+/* ---------- Header and footer ---------- */
+header {
+	background-color: var(--navy);
+	padding: 32px 28px;
+	border-radius: var(--radius) var(--radius) 0 0;
+}
+
+header h1 {
+	color: var(--white);
+	font-size: 32px;
+	margin: 0 0 6px;
+}
+
+header p {
+	color: #cbd5e8;
+	margin: 0;
+}
+
+footer {
+	background-color: var(--navy);
+	color: #cbd5e8;
+	padding: 18px;
+	margin-top: 24px;
+	text-align: center;
+	border-radius: var(--radius);
+}
+
+footer p {
+	margin: 0;
+}
+
+/* ---------- Navigation (Flexbox) ---------- */
+/* font-size: 0 hides the "|" between links; the links set their own size */
+nav {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	font-size: 0;
+}
+
+header + nav {
+	background-color: var(--white);
+	padding: 8px 16px;
+	margin-bottom: 24px;
+	border: 1px solid var(--line);
+	border-top: none;
+	border-radius: 0 0 var(--radius) var(--radius);
+}
+
+nav a,
+nav span {
+	font-size: 16px;
+	padding: 8px 12px;
+}
+
+nav a {
+	color: var(--navy);
+	font-weight: 600;
+	text-decoration: none;
+	border-radius: 6px;
+}
+
+nav a:hover {
+	color: var(--blue-dark);
+	background-color: var(--blue-light);
+}
+
+nav span {
+	color: var(--muted);
+}
+
+/* ---------- Page layout (Grid) ---------- */
+.main-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+	align-items: start;
+	gap: 24px;
+}
+
+main {
+	background-color: var(--white);
+	padding: 28px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+section {
+	margin-bottom: 28px;
+	padding-bottom: 28px;
+	border-bottom: 1px solid var(--line);
+}
+
+section:last-child {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: none;
+}
+
+aside {
+	background-color: #fffbeb;
+	padding: 20px;
+	border: 1px solid #f3dc8b;
+	border-radius: var(--radius);
+}
+
+aside ul {
+	padding-left: 20px;
+}
+
+/* ---------- Form fields and buttons ---------- */
+input,
+select,
+textarea,
+button {
+	font: inherit;
+	color: var(--text);
+}
+
+input,
+select,
+textarea {
+	background-color: var(--white);
+	padding: 10px 12px;
+	border: 1px solid #8a94a6;
+	border-radius: 6px;
+}
+
+button {
+	color: var(--white);
+	font-weight: 600;
+	background-color: var(--blue);
+	padding: 10px 20px;
+	border: 1px solid var(--blue);
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+button:hover {
+	background-color: var(--blue-dark);
+}
+
+/* Search bar on the home page */
+#courses form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+#courses input[type="search"] {
+	flex: 1 1 200px;
+	min-width: 0;
+}
+
+/* ---------- Course cards (Grid) ---------- */
+.card-row {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 18px;
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	background-color: var(--white);
+	padding: 18px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+	border-color: var(--blue);
+	box-shadow: 0 4px 14px rgba(20, 33, 61, 0.12);
+}
+
+.card h3,
+.card p {
+	overflow-wrap: anywhere;
+}
+
+.card p {
+	color: var(--muted);
+}
+
+.card img {
+	width: 100%;
+	height: 150px;
+	object-fit: cover;
+	margin-bottom: 12px;
+}
+
+/* Edit and Delete stay at the bottom of every card */
+.card p:last-child {
+	display: flex;
+	gap: 4px;
+	margin: auto 0 0;
+	font-size: 0;
+}
+
+.card a {
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+	padding: 6px 14px;
+	border-radius: 6px;
+	background-color: var(--blue-light);
+}
+
+.card a:hover {
+	color: var(--white);
+	background-color: var(--blue);
+}
+
+.card a[href^="delete.php"] {
+	color: var(--red);
+	background-color: var(--red-light);
+}
+
+.card a[href^="delete.php"]:hover {
+	color: var(--white);
+	background-color: var(--red);
+}
+
+/* ---------- Page numbers ---------- */
+.pagination {
+	gap: 8px;
+	margin-top: 22px;
+}
+
+.pagination a {
+	min-width: 42px;
+	text-align: center;
+	border: 1px solid var(--line);
+}
+
+/* ---------- Study materials (Grid) and media ---------- */
+.resource {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 18px;
+}
+
+.resource > div,
+.media-box {
+	background-color: var(--page);
+	padding: 18px;
+	border-radius: var(--radius);
+}
+
+.resource p,
+.media-box p {
+	color: var(--muted);
+	margin-bottom: 0;
+}
+
+.media-box {
+	margin-bottom: 24px;
+}
+
+.media-box img {
+	display: block;
+	margin-bottom: 10px;
+}
+
+video {
+	display: block;
+	margin-bottom: 24px;
+}
+
+/* ---------- Login, Register, Add, Edit and Delete pages ---------- */
+body > h1,
+body > p,
+body > ul,
+body > form {
+	max-width: 540px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+body > h1 {
+	font-size: 30px;
+	margin-top: 32px;
+	margin-bottom: 8px;
+}
+
+body > form {
+	background-color: var(--white);
+	padding: 28px;
+	margin-top: 18px;
+	margin-bottom: 18px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+}
+
+body > form label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 6px;
+}
+
+body > form input,
+body > form textarea {
+	display: block;
+	width: 100%;
+	margin-bottom: 18px;
+}
+
+body > form textarea {
+	min-height: 110px;
+	resize: vertical;
+}
+
+body > form a {
+	margin-left: 14px;
+}
+
+/* Error messages. The second rule finds the login and register error,
+   which has no class of its own. */
+.error,
+.errors,
+body > p + p:has(+ form):not(:has(strong)) {
+	color: var(--red);
+	background-color: var(--red-light);
+	padding: 12px 16px;
+	border: 1px solid #f1b5b5;
+	border-radius: 6px;
+}
+
+.errors {
+	list-style-position: inside;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+	.main-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+	body {
+		padding: 12px;
+	}
+
+	header {
+		padding: 24px 18px;
+	}
+
+	header h1 {
+		font-size: 26px;
+	}
+
+	header + nav {
+		padding: 8px 6px;
+	}
+
+	main,
+	body > form {
+		padding: 18px;
+	}
+
+	.resource {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Less movement for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.card {
+		transition: none;
+	}
+}
